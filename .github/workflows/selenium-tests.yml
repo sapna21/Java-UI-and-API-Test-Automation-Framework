@@ -25,6 +25,12 @@ jobs:
 
       - name: Run Selenium TestNG Suite
         run: mvn clean test -Pui -Dheadless=true
+      - name: Generate UI Allure HTML Report
+        if: always()
+        run: |
+          mvn allure:report -Pui
+          mkdir -p target/allure-report-ui
+          cp -R target/site/allure-maven-plugin/. target/allure-report-ui/
 
       - name: Run REST Assured API Tests - QA
         if: success() || failure()
@@ -32,6 +38,13 @@ jobs:
         env:
           API_USERNAME: ${{ secrets.API_USERNAME }}
           API_PASSWORD: ${{ secrets.API_PASSWORD }}
+          
+      - name: Generate API Allure HTML Report
+        if: always()
+        run: |
+          mvn allure:report -Papi
+          mkdir -p target/allure-report-api
+          cp -R target/site/allure-maven-plugin/. target/allure-report-api/
 
       #- name: Run REST Assured API Tests - Staging
        # if: always()
@@ -49,6 +62,8 @@ jobs:
             target/surefire-reports/
             target/allure-results-ui/
             target/allure-results-api/
+            target/allure-report-ui/
+            target/allure-report-api/
             test-output/
           if-no-files-found: warn
           retention-days: 7
