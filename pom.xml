@@ -60,7 +60,6 @@
 		    <groupId>io.rest-assured</groupId>
 		    <artifactId>rest-assured</artifactId>
 		    <version>5.5.6</version>
-		    <scope>test</scope>
 		</dependency>
 		
 		<!--json-schema-validator dependency-->
@@ -123,20 +122,13 @@
 		
 		<!--Allure Maven plugin-->
 
-        <plugin>
+        <!--<plugin>
 		    <groupId>io.qameta.allure</groupId>
 		    <artifactId>allure-maven</artifactId>
 		    <version>2.14.0</version>
-		</plugin>
-		
-		<!--<plugin>
-		    <groupId>io.qameta.allure</groupId>
-		    <artifactId>allure-maven</artifactId>
-		    <version>2.14.0</version>
-		    <configuration>
-		        <reportDirectory>${project.build.directory}/allure-report</reportDirectory>
-		    </configuration>
 		</plugin>-->
+		
+		
 		
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>
@@ -166,8 +158,6 @@
 	    	<plugin>
 		        <groupId>org.apache.maven.plugins</groupId>
 		        <artifactId>maven-surefire-plugin</artifactId>
-	
-		
 		        <configuration>
 					<argLine>-javaagent:${settings.localRepository}/org/aspectj/aspectjweaver/1.9.22.1/aspectjweaver-1.9.22.1.jar</argLine>
 		            <suiteXmlFiles>
@@ -179,6 +169,15 @@
 		            </systemPropertyVariables>
 		        </configuration>
 		    </plugin>
+		    
+		    <plugin>
+		    <groupId>io.qameta.allure</groupId>
+		    <artifactId>allure-maven</artifactId>
+		    <version>2.14.0</version>
+		    <configuration>
+		        <resultsDirectory>${allure.results.directory}</resultsDirectory>
+		    </configuration>
+		</plugin>
 		</plugins>
   </build>
   

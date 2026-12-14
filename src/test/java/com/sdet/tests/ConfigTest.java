@@ -1,4 +1,4 @@
-package com.sdet.testUtils;
+package com.sdet.tests;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;

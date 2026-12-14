@@ -1,4 +1,4 @@
-package com.sdet.apiUtils;
+package com.sdet.api;
 
 public class APIEndpoints {
 	

@@ -1,7 +1,9 @@
-package com.sdet.apiUtils;
+package com.sdet.api;
 
 import io.restassured.specification.RequestSpecification;
 import static io.restassured.RestAssured.given;
+
+import com.sdet.config.EnvironmentConfig;
 
 
 

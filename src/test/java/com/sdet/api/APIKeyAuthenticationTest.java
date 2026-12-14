@@ -4,7 +4,6 @@ import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
-import com.sdet.apiUtils.AuthUtils;
 
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.AfterClass;

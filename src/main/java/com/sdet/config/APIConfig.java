@@ -1,4 +1,4 @@
-package com.sdet.apiUtils;
+package com.sdet.config;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -31,17 +31,30 @@ public class APIConfig {
     	 String environment = System.getProperty("environment");
     	 
 
-    	    if (environment == null) {
+    	    if (environment == null || environment.isBlank()) {
     	        environment = properties.getProperty("environment");
     	    }
-			/*
+			
+    	    if (environment == null || environment.isBlank()) {
+                throw new IllegalStateException(
+                        "Environment is not configured in api.properties");
+            }
+
+            String baseURI = properties.getProperty(
+                    environment + ".baseURI");
+
+            if (baseURI == null || baseURI.isBlank()) {
+                throw new IllegalStateException(
+                        "Base URI is not configured for environment: " + environment);
+            }
+
+            /*
 			 * System.out.println("Environment: " + environment);
 			 * System.out.println("Base URI: " + properties.getProperty(environment +
 			 * ".baseURI"));
 			 */
-    	
-        return properties.getProperty(environment + ".baseURI");
-    }
+            return baseURI;
+        }
     
     public static long getResponseTimeThreshold() {
         return Long.parseLong(

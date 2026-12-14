@@ -4,8 +4,8 @@ package com.sdet.api;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import com.sdet.apiUtils.UserAPI;
 import com.sdet.apiUtils.APIDataProvider;
+import com.sdet.apiUtils.UserAPI;
 
 import io.restassured.response.Response;
 

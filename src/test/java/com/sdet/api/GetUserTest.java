@@ -2,13 +2,13 @@
 package com.sdet.api;
 
 
-import com.sdet.apiUtils.UserAPI;
-
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+
+import com.sdet.apiUtils.UserAPI;
 
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;

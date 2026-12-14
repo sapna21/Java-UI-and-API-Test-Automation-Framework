@@ -1,4 +1,6 @@
-package com.sdet.apiUtils;
+package com.sdet.api;
+
+import com.sdet.config.APIConfig;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.specification.RequestSpecification;

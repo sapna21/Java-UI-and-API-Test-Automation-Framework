@@ -1,4 +1,4 @@
-package com.sdet.utilities;
+package com.sdet.testUtils;
 
 import java.io.BufferedReader;
 import java.io.FileReader;

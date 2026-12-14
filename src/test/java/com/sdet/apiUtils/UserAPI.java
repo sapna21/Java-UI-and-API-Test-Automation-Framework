@@ -6,6 +6,10 @@ import io.qameta.allure.Step;
 
 import static io.restassured.RestAssured.given;
 
+import com.sdet.api.APIBase;
+import com.sdet.api.APIEndpoints;
+
+
 public class UserAPI {
 
 	//GET User
@@ -94,14 +98,17 @@ public class UserAPI {
     private void attachResponse(String method, Response response) {
     	
     	
-    	if (APIExtentReport.getTest() != null) {
-    	    APIExtentReport.getTest().info(
-    	            "<b>API Response</b><br>"
-    	            + "Status Code: " + response.getStatusCode()
-    	            + "<br>Response Body:<br>"
-    	            + response.asPrettyString()
-    	    );
-    	}
+		
+		  if (APIExtentReport.getTest() != null) { 
+			  APIExtentReport.getTest().info(
+		  "<b>API Response</b><br>" + 
+			  "Status Code: " + response.getStatusCode() +
+		  "<br>Response Body:<br><pre>" +
+			  response.asPrettyString() +
+			  "<pre>"
+		  );
+			  }
+		 
 
         Allure.addAttachment(     //attaches the response body to that step.
                 method + " Response Details",
@@ -126,10 +133,12 @@ public class UserAPI {
                 details
         );
         
-        if (APIExtentReport.getTest() != null) {
-            APIExtentReport.getTest().info(
-                    "<b>API Request</b><br>" + details
-            );
-        }
+		
+		  if (APIExtentReport.getTest() != null) {
+			  APIExtentReport.getTest().info(
+		  "<b>API Request</b><br>" + details 
+		  );
+			  }
+		 
     }
 }

@@ -4,8 +4,6 @@ import java.util.List;
 
 import org.testng.annotations.DataProvider;
 
-import com.sdet.utilities.CSVReader;
-
 public class TestDataProvider {
 	
 	 @DataProvider(name = "loginData")
