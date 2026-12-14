@@ -13,28 +13,42 @@ public class APIReportListener implements ITestListener {
 
     @Override
     public void onTestStart(ITestResult result) {
-        APIExtentReport.createTest(result.getMethod().getMethodName());
+
+        String testName = result.getMethod().getMethodName();
+
+        Object[] parameters = result.getParameters();
+
+        if (parameters.length > 0) {
+            testName += " - Parameters: " + java.util.Arrays.toString(parameters);
+        }
+
+        APIExtentReport.createTest(testName);
     }
 
     @Override
     public void onTestSuccess(ITestResult result) {
         if (APIExtentReport.getTest() != null) {
-            APIExtentReport.getTest().pass("API test passed");
+        	APIExtentReport.getTest().pass(
+        	        "API test passed successfully. Execution completed without assertion failures."
+        	);
         }
+        APIExtentReport.removeTest();
     }
 
     @Override
     public void onTestFailure(ITestResult result) {
-    	 if (APIExtentReport.getTest() != null) {
-    		 APIExtentReport.getTest().fail(result.getThrowable());
-    	 }
+        if (APIExtentReport.getTest() != null) {
+            APIExtentReport.getTest().fail(result.getThrowable());
+        }
+        APIExtentReport.removeTest();
     }
 
     @Override
     public void onTestSkipped(ITestResult result) {
-    	 if (APIExtentReport.getTest() != null) {
-    		 APIExtentReport.getTest().skip("API test skipped");
-    	 }
+        if (APIExtentReport.getTest() != null) {
+            APIExtentReport.getTest().skip("API test skipped");
+        }
+        APIExtentReport.removeTest();
     }
 
     @Override

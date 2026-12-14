@@ -92,6 +92,16 @@ public class UserAPI {
     
     
     private void attachResponse(String method, Response response) {
+    	
+    	
+    	if (APIExtentReport.getTest() != null) {
+    	    APIExtentReport.getTest().info(
+    	            "<b>API Response</b><br>"
+    	            + "Status Code: " + response.getStatusCode()
+    	            + "<br>Response Body:<br>"
+    	            + response.asPrettyString()
+    	    );
+    	}
 
         Allure.addAttachment(     //attaches the response body to that step.
                 method + " Response Details",
@@ -115,5 +125,11 @@ public class UserAPI {
                 "text/plain",
                 details
         );
+        
+        if (APIExtentReport.getTest() != null) {
+            APIExtentReport.getTest().info(
+                    "<b>API Request</b><br>" + details
+            );
+        }
     }
 }

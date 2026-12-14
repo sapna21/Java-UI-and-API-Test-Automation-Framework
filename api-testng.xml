@@ -17,6 +17,8 @@
           	
             <class name="com.sdet.api.GetUserTest"/>
             <class name="com.sdet.api.GetInvalidUserTest"/>
+            <class name="com.sdet.api.DataDrivenGetUserTest"/>
+            <class name="com.sdet.api.NegativeDataDrivenGetUserTest"/>
             <class name="com.sdet.api.CreateUserTest"/>
            <!-- <class name="com.sdet.api.CreateUserInvalidTest"/> --> 
             <class name="com.sdet.api.UpdateUserTest"/>

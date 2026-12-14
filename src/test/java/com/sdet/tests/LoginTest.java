@@ -7,17 +7,40 @@ import com.sdet.base.BaseTest;
 import com.sdet.config.ConfigReader;
 import com.sdet.pages.LoginPage;
 import com.sdet.testUtils.TestDataProvider;
+import com.sdet.testUtils.UIExtentReport;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.qameta.allure.Allure;
+import io.qameta.allure.model.Parameter;
 
 public class LoginTest extends BaseTest {
 
+	@Feature("Login")
+	@Story("Verify login with valid and invalid credentials")
+	@Severity(SeverityLevel.CRITICAL)
     @Test(
         dataProvider = "loginData",
         dataProviderClass = TestDataProvider.class)
     public void verifyLoginWithMultipleData(
             String username, String password, String scenario) {
+		
+		Allure.getLifecycle().updateTestCase(testResult ->
+	    testResult.getParameters().stream()
+	        .filter(parameter -> "arg1".equals(parameter.getName()))
+	        .forEach(parameter -> 
+	            parameter.setValue("********")
+	                     .setMode(Parameter.Mode.MASKED)
+	        )
+	);
 
         getDriver().get(ConfigReader.getProperty("url"));
+        
+        UIExtentReport.logApplicationURL(getDriver().getCurrentUrl());
 
+        UIExtentReport.getTest().info("Test Scenario: " + scenario);
+        
         LoginPage loginPage = new LoginPage(getDriver());
 
         loginPage.login(username, password);
@@ -47,6 +70,8 @@ public class LoginTest extends BaseTest {
         System.out.println(
             "Executed scenario: " + scenario
         );
+        
+		/* Assert.fail("Temporary failure to verify Allure screenshot"); */
     }
 
 

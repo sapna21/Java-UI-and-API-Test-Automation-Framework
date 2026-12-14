@@ -1,0 +1,5 @@
+userId,expectedStatusCode,expectedName,expectedEmail
+1,200,Leanne Graham,Sincere@april.biz
+2,200,Ervin Howell,Shanna@melissa.tv
+3,200,Clementine Bauch,Nathan@yesenia.net
+999,404,,

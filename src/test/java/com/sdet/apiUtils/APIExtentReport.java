@@ -33,7 +33,11 @@ public class APIExtentReport {
     public static ExtentTest getTest() {
         return extentTest.get();
     }
-
+    
+    public static void removeTest() {
+        extentTest.remove();
+    }
+    
     public static void flushReport() {
         if (extent != null) {
             extent.flush();

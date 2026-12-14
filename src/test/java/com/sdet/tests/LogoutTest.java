@@ -4,17 +4,24 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.sdet.pages.LoginPage;
+import com.sdet.testUtils.UIExtentReport;
 import com.sdet.base.BaseTest;
 import com.sdet.config.ConfigReader;
-
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 public class LogoutTest extends BaseTest{
-	
+	@Feature("Logout")
+	@Story("Verify user can logout successfully")
+	@Severity(SeverityLevel.NORMAL)
 	@Test
     public void verifyLogout() {
 
         // Open login page
 		getDriver().get(ConfigReader.getProperty("url"));
-
+		
+		UIExtentReport.logApplicationURL(getDriver().getCurrentUrl());
 		
 
         // Create LoginPage object

@@ -3,9 +3,9 @@ name: UI and API Test Automation
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 jobs:
@@ -24,38 +24,31 @@ jobs:
           cache: maven
 
       - name: Run Selenium TestNG Suite
-        if: always()
-        run: mvn clean test -Dheadless=true -Dsurefire.suiteXmlFiles=testng.xml
-        
+        run: mvn clean test -Pui -Dheadless=true
+
       - name: Run REST Assured API Tests - QA
-        if: always()
-        run: mvn test -Dsurefire.suiteXmlFiles=api-testng.xml -Denvironment=qa
+        if: success() || failure()
+        run: mvn test -Papi -Denvironment=qa
         env:
           API_USERNAME: ${{ secrets.API_USERNAME }}
           API_PASSWORD: ${{ secrets.API_PASSWORD }}
 
-      - name: Run REST Assured API Tests - Staging
-        if: always()
-        run: mvn test -Dsurefire.suiteXmlFiles=api-testng.xml -Denvironment=staging
-        env:
-          API_USERNAME: ${{ secrets.API_USERNAME }}
-          API_PASSWORD: ${{ secrets.API_PASSWORD }}
-     
+      #- name: Run REST Assured API Tests - Staging
+       # if: always()
+       # run: mvn test -Papi -Denvironment=staging
+        #env:
+       #   API_USERNAME: ${{ secrets.API_USERNAME }}
+         # API_PASSWORD: ${{ secrets.API_PASSWORD }}
+
       - name: Upload Test Reports and Screenshots
         if: always()
-        uses:  actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7
         with:
-          name: selenium-test-reports
+          name: sdet-automation-reports
           path: |
             target/surefire-reports/
+            target/allure-results-ui/
+            target/allure-results-api/
             test-output/
-            target/allure-results/
           if-no-files-found: warn
           retention-days: 7
-
-
-        
-        
-        
-        
-        

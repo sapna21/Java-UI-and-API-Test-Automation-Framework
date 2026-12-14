@@ -31,7 +31,22 @@ public class UIExtentReport {
     public static ExtentTest getTest() {
         return extentTest.get();
     }
+    
+    public static void removeTest() {
+        extentTest.remove();
+    }
 
+    public static void logBrowser(String browserName) {
+        if (getTest() != null) {
+            getTest().info("Browser: " + browserName);
+        }
+    }
+    
+    public static void logApplicationURL(String url) {
+        if (getTest() != null) {
+            getTest().info("Application URL: " + url);
+        }
+    }
     public static void flushReport() {
         if (extent != null) {
             extent.flush();

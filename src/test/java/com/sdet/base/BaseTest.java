@@ -7,6 +7,7 @@ import org.testng.annotations.BeforeMethod;
 import com.sdet.config.ConfigReader;
 import com.sdet.driver.DriverFactory;
 import com.sdet.driver.DriverManager;
+import com.sdet.testUtils.UIExtentReport;
 
 public class BaseTest {
 	
@@ -22,7 +23,11 @@ public class BaseTest {
 	                DriverFactory.createDriver(browser);
 
 	        DriverManager.setDriver(driver); //Stores the browser for the current thread
+	       
+	        UIExtentReport.logBrowser(browser);
+	    
 	    }
+	    
 
 	    protected WebDriver getDriver() {  //Retrieves the current thread's browser
 	        return DriverManager.getDriver();
