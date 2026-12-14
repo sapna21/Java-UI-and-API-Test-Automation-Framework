@@ -65,26 +65,36 @@ public class UIReportListener implements ITestListener {
         }
     }
     
-    @Override
-    public void onTestStart(ITestResult result) {
 
-        String testName = result.getMethod().getMethodName();
-        String description = result.getMethod().getDescription();
+	@Override
+	public void onTestStart(ITestResult result) {
+	
+	    String testName = result.getMethod().getMethodName();
+	
+	    Object[] parameters = result.getParameters();
+	
+	    // Add the scenario to the Extent test name
+	    if (parameters.length >= 3 && parameters[2] instanceof String) {
+	        testName += " - " + parameters[2];
+	    }
+	
+	    String description = result.getMethod().getDescription();
+	
+	    if (description != null && !description.isEmpty()) {
+	        testName += " - " + description;
+	    }
+	
+	    UIExtentReport.createTest(testName);
+	
+	    WebDriver driver = DriverManager.getDriver();
+	
+	    if (driver != null) {
+	        UIExtentReport.logBrowser(
+	            ConfigReader.getProperty("browser")
+	        );
+	    }
+	}
 
-        if (description != null && !description.isEmpty()) {
-            testName += " - " + description;
-        }
-
-        UIExtentReport.createTest(testName);
-
-        WebDriver driver = DriverManager.getDriver();
-
-        if (driver != null) {
-            UIExtentReport.logBrowser(
-            		ConfigReader.getProperty("browser")
-            );
-        }
-    }
     @Override
     public void onTestSuccess(ITestResult result) {
 
