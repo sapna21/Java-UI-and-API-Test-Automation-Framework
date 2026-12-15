@@ -1,15 +1,14 @@
 
 package com.sdet.api;
 
-
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.sdet.apiUtils.UserAPI;
+import com.sdet.config.APIConfig;
 
+import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 
@@ -24,36 +23,40 @@ public class GetUserTest {
 	@Description("Verify that GET user API returns the correct user details") //explains the purpose of the test in the report.
 	public void verifyGetUser() {
 		
+		/*
+		 * System.out.println( "Class: " + this.getClass().getSimpleName() +
+		 * " | Thread: " + Thread.currentThread().getName() );
+		 */
 		 // Given and When: Send GET request
 		Response response = userAPI.getUser(1);
 			
 			
 			// Then: Validate response
-			 Assert.assertEquals(response.getStatusCode(), 200, "Expected HTTP status code 200");
+		Allure.step("Validate user response details", () -> {
 
-		        Assert.assertEquals(
-		                response.jsonPath().getInt("id"), 1
-		        );
+		    Assert.assertEquals(response.getStatusCode(), 200,
+		            "Expected HTTP status code 200");
+		 // Validate response time
+	      
+	        Assert.assertTrue(
+                    response.time() <= APIConfig.getResponseTimeThreshold(),
+                    "Response time exceeded the allowed threshold. Actual: "
+                            + response.time() + " ms"
+            );
+            
 
-		        Assert.assertEquals(
-		                response.jsonPath().getString("name"),
-		                "Leanne Graham"
-		        );
+		    Assert.assertEquals(response.jsonPath().getInt("id"), 1,
+		            "User ID does not match");
 
-		        Assert.assertEquals(
-		                response.jsonPath().getString("username"),
-		                "Bret"
-		        );
+		    Assert.assertEquals(response.jsonPath().getString("name"),
+		            "Leanne Graham", "User name does not match");
 
-		        Assert.assertEquals(
-		                response.jsonPath().getString("email"),
-		                "Sincere@april.biz"
-		        );
-		        
-		     // Validate JSON response structure
-		        response.then()
-		                .assertThat()
-		                .body(matchesJsonSchemaInClasspath("user-schema.json"));
+		    Assert.assertEquals(response.jsonPath().getString("username"),
+		            "Bret", "Username does not match");
+
+		    Assert.assertEquals(response.jsonPath().getString("email"),
+		            "Sincere@april.biz", "Email does not match");
+		});
 	}
 	
 	

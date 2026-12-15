@@ -28,6 +28,15 @@ public class APIDataProvider {
         Object[][] testData = new Object[data.size()][4];
 
         for (int i = 0; i < data.size(); i++) {
+        	 String[] row = data.get(i);
+
+             if (row.length != 4) {
+                 throw new IllegalArgumentException(
+                         "Invalid CSV data at row " + (i + 1)
+                         + " in file: " + filePath
+                         + ". Expected 4 columns but found " + row.length
+                 );
+             }
 
             testData[i][0] = Integer.parseInt(data.get(i)[0].trim());
             testData[i][1] = Integer.parseInt(data.get(i)[1].trim());

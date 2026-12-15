@@ -42,6 +42,7 @@ public class APICSVReader {
         	            + ". Found: " + header);
         	}
 
+        	   // Read CSV rows
             String line;
             int rowNumber = 1;
 
@@ -63,6 +64,7 @@ public class APICSVReader {
                             "Invalid column count at row " + rowNumber);
                 }
 
+             // Validate numeric values
                 int statusCode;
 
                 try {
@@ -73,6 +75,7 @@ public class APICSVReader {
                             "Invalid numeric value at row " + rowNumber);
                 }
 
+                // Validate successful response test data
                 if (statusCode == 200) {
 
                     if (values[2].trim().isEmpty()

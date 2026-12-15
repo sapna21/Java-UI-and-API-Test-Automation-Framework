@@ -1,8 +1,6 @@
 package com.sdet.api;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
-import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
-
 import com.github.tomakehurst.wiremock.WireMockServer;
 
 import org.testng.annotations.BeforeClass;
@@ -26,10 +24,12 @@ public class APIKeyAuthenticationTest {
         
         mockServer.stubFor(
         	    get(urlEqualTo("/employees"))
-        	        .withHeader(
-        	            "x-api-key",
-        	            equalTo("valid-api-key-123")
-        	        )
+        	    .withHeader(
+        	    	    "x-api-key",
+        	    	    com.github.tomakehurst.wiremock.client.WireMock.equalTo(
+        	    	        "valid-api-key-123"
+        	    	    )
+        	    	)
         	        .willReturn(
         	            aResponse()
         	                .withStatus(200)
@@ -64,7 +64,7 @@ public class APIKeyAuthenticationTest {
             .get("http://localhost:8093/employees")
         .then()
             .statusCode(200)
-            .body("message", org.hamcrest.Matchers.equalTo("API Key access granted"));
+            .body("message", equalTo("API Key access granted"));
     }
     
     @Test

@@ -11,6 +11,7 @@ public class APIReportListener implements ITestListener {
         APIExtentReport.setupReport();
     }
 
+
     @Override
     public void onTestStart(ITestResult result) {
 
@@ -18,13 +19,26 @@ public class APIReportListener implements ITestListener {
 
         Object[] parameters = result.getParameters();
 
-        if (parameters.length > 0) {
-            testName += " - Parameters: " + java.util.Arrays.toString(parameters);
+        // Display User ID for data-driven tests
+        
+        if (testName.equals("verifyGetUserWithMultipleIds")
+                || testName.equals("verifyGetUserWithInvalidIds")) {
+
+            if (parameters.length > 0) {
+                testName += " - User ID: " + parameters[0];
+            }
+        }
+
+        // Add test description
+        String description = result.getMethod().getDescription();
+
+        if (description != null && !description.isEmpty()) {
+            testName += " - " + description;
         }
 
         APIExtentReport.createTest(testName);
     }
-
+    
     @Override
     public void onTestSuccess(ITestResult result) {
         if (APIExtentReport.getTest() != null) {
@@ -45,9 +59,20 @@ public class APIReportListener implements ITestListener {
 
     @Override
     public void onTestSkipped(ITestResult result) {
+
         if (APIExtentReport.getTest() != null) {
-            APIExtentReport.getTest().skip("API test skipped");
+
+            Throwable throwable = result.getThrowable();
+
+            String skipMessage = (throwable != null)
+                    ? throwable.getMessage()
+                    : "No skip reason provided";
+
+            APIExtentReport.getTest().skip(
+                    "API test skipped. Reason: " + skipMessage
+            );
         }
+
         APIExtentReport.removeTest();
     }
 

@@ -1,7 +1,6 @@
 package com.sdet.api;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
-import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import com.github.tomakehurst.wiremock.WireMockServer;
 
 import org.testng.annotations.BeforeClass;
@@ -25,10 +24,12 @@ public class JWTAuthenticationTest {
         
         mockServer.stubFor(
         	    get(urlEqualTo("/employees"))
-        	        .withHeader(
-        	            "Authorization",
-        	            equalTo("Bearer valid-jwt-token-123")
-        	        )
+        	    .withHeader(
+        	    	    "Authorization",
+        	    	    com.github.tomakehurst.wiremock.client.WireMock.equalTo(
+        	    	        "Bearer valid-jwt-token-123"
+        	    	    )
+        	    	)
         	        .willReturn(
         	            aResponse()
         	                .withStatus(200)
@@ -62,7 +63,7 @@ public class JWTAuthenticationTest {
             .get("http://localhost:8092/employees")
         .then()
             .statusCode(200)
-            .body("message", org.hamcrest.Matchers.equalTo("JWT access granted"));
+            .body("message", equalTo("JWT access granted"));
     }
     
     

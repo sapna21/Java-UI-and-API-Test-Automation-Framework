@@ -4,10 +4,11 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.sdet.apiUtils.APIDataProvider;
+import com.sdet.apiUtils.AllureParameterUtils;
 import com.sdet.apiUtils.UserAPI;
 
 import io.restassured.response.Response;
-
+import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 
@@ -25,11 +26,26 @@ public class NegativeDataDrivenGetUserTest {
             String expectedName,
             String expectedEmail) {
 
+    	  // Rename parameters in Allure report
+    	AllureParameterUtils.showUserIdOnly(
+    	        "verifyGetUserWithInvalidIds",
+    	        userId,
+    	        expectedStatusCode,
+    	        expectedName,
+    	        expectedEmail
+    	);
         // When: Send GET request
         Response response = userAPI.getUser(userId);
 
+
         // Then: Validate expected status code
-        Assert.assertEquals(response.getStatusCode(), expectedStatusCode,
-                "Unexpected status code for invalid user ID: " + userId);
+        Allure.step("Validate response for invalid user ID: " + userId, () -> {
+
+            Assert.assertEquals(
+                    response.getStatusCode(),
+                    expectedStatusCode,
+                    "Unexpected status code for invalid user ID: " + userId
+            );
+        });
     }
 }

@@ -5,14 +5,16 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import com.sdet.apiUtils.UserAPI;
+import com.sdet.config.APIConfig;
 
 import io.restassured.response.Response;
+import io.qameta.allure.Allure;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 
 @Feature("User API")
 public class UpdateUserTest {
-
+	
     private UserAPI userAPI = new UserAPI();
 
     @Test
@@ -27,15 +29,26 @@ public class UpdateUserTest {
         // When: Send PATCH request
         Response response = userAPI.patchUser(1, requestBody);
 
-        // Then: Validate response
-        Assert.assertEquals(response.getStatusCode(), 200,
-                "Expected HTTP status code 200");
+       
 
-        Assert.assertEquals(
-                response.jsonPath().getString("email"),
-                "updated@example.com",
-                "Email should be updated successfully"
-        );
+        Allure.step("Validate updated user response", () -> {
+        	
+        	 // Then: Validate response
+            Assert.assertEquals(response.getStatusCode(), 200,
+                    "Expected HTTP status code 200");
+            // Validate response time
+            Assert.assertTrue(
+                    response.time() <= APIConfig.getResponseTimeThreshold(),
+                    "Response time exceeded the allowed threshold. Actual: "
+                            + response.time() + " ms"
+            );
+
+            Assert.assertEquals(
+                    response.jsonPath().getString("email"),
+                    "updated@example.com",
+                    "Email should be updated successfully"
+            );
+        });
     }
 }
 

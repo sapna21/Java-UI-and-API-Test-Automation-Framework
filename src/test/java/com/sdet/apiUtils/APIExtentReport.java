@@ -8,9 +8,16 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 public class APIExtentReport {
 
     private static ExtentReports extent;
-    private static ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
+    private static final ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
+    
+    // Prevent object creation
+    private APIExtentReport() {
+    }
 
-    public static void setupReport() {
+    public static synchronized  void setupReport() {
+    	  if (extent != null) {
+    	        return;
+    	    }
 
         ExtentSparkReporter sparkReporter =
                 new ExtentSparkReporter("test-output/API/APIExtentReport.html");

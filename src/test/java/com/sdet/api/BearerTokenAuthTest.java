@@ -1,15 +1,12 @@
 package com.sdet.api;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
-import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import com.github.tomakehurst.wiremock.WireMockServer;
-
 import org.testng.annotations.BeforeClass;
 import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.equalTo;
 import io.restassured.response.Response;
 public class BearerTokenAuthTest {
 
@@ -25,7 +22,8 @@ public class BearerTokenAuthTest {
         mockServer.stubFor(
             get(urlEqualTo("/employees"))
                 .atPriority(1)
-                .withHeader("Authorization", equalTo("Bearer valid-token-123"))
+                .withHeader("Authorization",
+                	    com.github.tomakehurst.wiremock.client.WireMock.equalTo("Bearer valid-token-123"))
                 .willReturn(
                     aResponse()
                         .withStatus(200)

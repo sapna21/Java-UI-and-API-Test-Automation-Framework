@@ -45,7 +45,7 @@ public class BasicAuthTest {
     
     @Test
     public void verifyBasicAuthWithValidCredentials() {
-
+    	
 		/*
 		 * given() .auth() .preemptive() .basic("apiuser", "secret123")
 		 */
@@ -53,11 +53,9 @@ public class BasicAuthTest {
 		/*
 		 * AuthUtils.basicAuth("apiuser", "secret123")
 		 */ 
-        AuthUtils.basicAuthFromEnvironment()
-
+    	AuthUtils.basicAuthFromEnvironment()
         .when()
-            .get("http://localhost:8089/employees")
-
+        .get("http://localhost:8089/employees")
         .then()
             .statusCode(200)
             .body("message", equalTo("Access granted"));

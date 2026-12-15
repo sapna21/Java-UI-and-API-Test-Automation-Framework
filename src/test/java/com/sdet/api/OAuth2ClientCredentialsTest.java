@@ -1,10 +1,10 @@
 package com.sdet.api;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
-import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import com.github.tomakehurst.wiremock.WireMockServer;
 
 import org.testng.annotations.BeforeClass;
+import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.Test;
 
@@ -40,10 +40,12 @@ public class OAuth2ClientCredentialsTest {
         
         mockServer.stubFor(
         	    get(urlEqualTo("/employees"))
-        	        .withHeader(
-        	            "Authorization",
-        	            equalTo("Bearer mock-access-token-123")
-        	        )
+        	    .withHeader(
+        	    	    "Authorization",
+        	    	    com.github.tomakehurst.wiremock.client.WireMock.equalTo(
+        	    	        "Bearer mock-access-token-123"
+        	    	    )
+        	    	)
         	        .willReturn(
         	            aResponse()
         	                .withStatus(200)
@@ -84,7 +86,9 @@ public class OAuth2ClientCredentialsTest {
                 .statusCode(200)
                 .extract()
                 .path("access_token");
-
+        
+        Assert.assertNotNull(accessToken, "Access token should not be null");
+        Assert.assertFalse(accessToken.isBlank(), "Access token should not be empty");
         // Step 2: Use access token to access protected API
       /*  given()
             .header("Authorization", "Bearer " + accessToken)*/
@@ -94,7 +98,7 @@ public class OAuth2ClientCredentialsTest {
             .get("http://localhost:8091/employees")
         .then()
             .statusCode(200)
-            .body("message", org.hamcrest.Matchers.equalTo("Access granted"));
+            .body("message", equalTo("Access granted"));
     }
     
     @Test

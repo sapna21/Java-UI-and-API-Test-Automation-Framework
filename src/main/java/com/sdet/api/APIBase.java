@@ -9,10 +9,11 @@ public class APIBase {
 	
 	public static RequestSpecification getRequestSpecification() {
 
-        return new RequestSpecBuilder()
-                .setBaseUri(APIConfig.getBaseURI())
-                .setContentType("application/json")
-                .build();
+		return new RequestSpecBuilder()
+	            .setBaseUri(APIConfig.getBaseURI())
+	            .setContentType("application/json")
+	            .setAccept("application/json")
+	            .build();
     }
 
 }
