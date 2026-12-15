@@ -1,5 +1,4 @@
-# Selenium Java Hybrid Automation Framework
-
+# Java UI and API Test Automation Framework
 ## Project Overview
 
 A Java-based hybrid test automation framework designed for Web UI and REST API automation.
